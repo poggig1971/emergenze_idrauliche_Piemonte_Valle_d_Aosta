@@ -8,7 +8,7 @@
 
 // --- CONFIG ---
 const SHEET_ID  = "11Z14AM03ONDi1pNgMW0mSV9tcvD2DjFgp4FYVXZt7qw";
-const GID       = "0";
+const GID       = "2105671434";   // scheda "Imprese Aderenti" (gid reale, non 0)
 const CSV_URL   = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${GID}&headers=1`;
 const XLSX_URL  = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=xlsx`;
 const FALLBACK  = "data/imprese_fallback.json";

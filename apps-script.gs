@@ -15,7 +15,7 @@
  *
  * Le adesioni inviate dal form vengono aggiunte al foglio (tab) "Richieste di
  * Inserimento" — una coda da validare. NON finiscono direttamente in "Imprese
- * Aderenti" (gid=0), che è ciò che la dashboard mostra. Così l'amministratore
+ * Aderenti" (gid=2105671434), che è ciò che la dashboard mostra. Così l'amministratore
  * decide se promuoverle (copiando la riga nel foglio principale).
  * Ogni richiesta viene geocodificata (lat/lng) e notificata via email a NOTIFY_EMAIL.
  *

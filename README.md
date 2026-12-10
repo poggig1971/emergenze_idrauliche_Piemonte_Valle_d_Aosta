@@ -21,7 +21,7 @@ Dashboard pubblicata su GitHub Pages:
 I dati sono alimentati da un **Google Sheet pubblico** letto in formato CSV:
 
 - **Foglio dati:** https://docs.google.com/spreadsheets/d/11Z14AM03ONDi1pNgMW0mSV9tcvD2DjFgp4FYVXZt7qw/edit
-- **Endpoint CSV usato dall'app (gviz, CORS-friendly):** `https://docs.google.com/spreadsheets/d/11Z14AM03ONDi1pNgMW0mSV9tcvD2DjFgp4FYVXZt7qw/gviz/tq?tqx=out:csv&gid=0&headers=1`
+- **Endpoint CSV usato dall'app (gviz, CORS-friendly):** `https://docs.google.com/spreadsheets/d/11Z14AM03ONDi1pNgMW0mSV9tcvD2DjFgp4FYVXZt7qw/gviz/tq?tqx=out:csv&gid=2105671434&headers=1`
 
 All'avvio l'app legge il foglio via `fetch`, mette i dati in cache in memoria e popola mappa,
 lista e contatori. Se il foglio non è raggiungibile, l'app usa automaticamente la copia locale
@@ -56,6 +56,11 @@ anche percorsi locali (es. `img/giustiniana.png`) caricando le immagini nella re
 2. Aggiungi o modifica le righe (mantieni l'ordine e i nomi delle colonne della prima riga).
 3. Per ogni nuova impresa inserisci anche `lat` e `lng` (coordinate decimali, es. `45.07, 7.68`).
 4. Salva: il foglio è già condiviso pubblicamente, quindi le modifiche sono immediate.
+
+> **Schede del foglio.** La dashboard legge la scheda "Imprese Aderenti" tramite il suo
+> identificativo `gid=2105671434` (costante `GID` in `app.js`). Non eliminare né ricreare
+> quella scheda: una scheda nuova avrebbe un gid diverso e la dashboard non la troverebbe.
+> Si possono aggiungere altre schede (es. "Istruzioni") senza conseguenze.
 
 > **Formato delle celle.** Tutte le celle del foglio devono restare in formato
 > *Testo normale* (Formato → Numero → Testo normale). Quando si copia una riga dal
@@ -163,7 +168,7 @@ Questo evita di dare evidenza ad alcune imprese rispetto ad altre.
 
 Il pulsante **Aderisci** apre un form con i campi del foglio. L'invio **non** modifica
 l'elenco pubblico: scrive una riga nel foglio (tab) **"Richieste di Inserimento"**, una
-coda da validare. La dashboard mostra solo il foglio **"Imprese Aderenti"** (gid=0), quindi
+coda da validare. La dashboard mostra solo il foglio **"Imprese Aderenti"** (gid=2105671434), quindi
 l'amministratore decide quali richieste promuovere copiando la riga nel foglio principale
 (le coordinate sono già geocodificate).
 
