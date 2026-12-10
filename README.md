@@ -21,7 +21,7 @@ Dashboard pubblicata su GitHub Pages:
 I dati sono alimentati da un **Google Sheet pubblico** letto in formato CSV:
 
 - **Foglio dati:** https://docs.google.com/spreadsheets/d/11Z14AM03ONDi1pNgMW0mSV9tcvD2DjFgp4FYVXZt7qw/edit
-- **Endpoint CSV usato dall'app (gviz, CORS-friendly):** `https://docs.google.com/spreadsheets/d/11Z14AM03ONDi1pNgMW0mSV9tcvD2DjFgp4FYVXZt7qw/gviz/tq?tqx=out:csv&gid=0`
+- **Endpoint CSV usato dall'app (gviz, CORS-friendly):** `https://docs.google.com/spreadsheets/d/11Z14AM03ONDi1pNgMW0mSV9tcvD2DjFgp4FYVXZt7qw/gviz/tq?tqx=out:csv&gid=0&headers=1`
 
 All'avvio l'app legge il foglio via `fetch`, mette i dati in cache in memoria e popola mappa,
 lista e contatori. Se il foglio non è raggiungibile, l'app usa automaticamente la copia locale
@@ -56,6 +56,12 @@ anche percorsi locali (es. `img/giustiniana.png`) caricando le immagini nella re
 2. Aggiungi o modifica le righe (mantieni l'ordine e i nomi delle colonne della prima riga).
 3. Per ogni nuova impresa inserisci anche `lat` e `lng` (coordinate decimali, es. `45.07, 7.68`).
 4. Salva: il foglio è già condiviso pubblicamente, quindi le modifiche sono immediate.
+
+> **Formato delle celle.** Tutte le celle del foglio devono restare in formato
+> *Testo normale* (Formato → Numero → Testo normale). Quando si copia una riga dal
+> foglio "Richieste di Inserimento" usare **Incolla speciale → Solo valori**: righe con
+> numeri "veri" mescolate a righe di testo possono confondere la lettura del foglio.
+> In `app.js` il parametro `headers=1` protegge comunque l'intestazione.
 5. Nella dashboard premi **"Aggiorna dati"** per ricaricare.
 
 > **IMPORTANTE — condivisione del foglio.** Perché l'app possa leggere il CSV senza login, il
@@ -64,7 +70,7 @@ anche percorsi locali (es. `img/giustiniana.png`) caricando le immagini nella re
 
 ### Caricare i dati aggiornati nel foglio (re-import)
 
-Il file `imprese.csv` nella repo contiene i 51 record aggiornati (con telefoni ed email
+Il file `imprese.csv` nella repo contiene i 54 record aggiornati (con telefoni ed email
 multipli e la colonna `logo`). Per portarli nel Google Sheet **mantenendo lo stesso
 ID/URL** già usato dall'app:
 
@@ -110,23 +116,27 @@ indicato nella sezione *Demo live*.
 
 ## Livelli della mappa
 
-In alto a destra sulla mappa è disponibile un selettore dei livelli:
+In alto a sinistra sulla mappa è disponibile un selettore dei livelli:
 
-- **Mappa** — base CartoDB *Voyager* con fiumi e corsi d'acqua in azzurro (default).
+- **Mappa (OpenStreetMap)** — base OpenStreetMap standard resa più chiara e desaturata
+  da un filtro CSS (classe `base-soft` in `style.css`), così i marker provinciali
+  risaltano (default). Non richiede chiavi API; uso soggetto alla
+  [Tile Usage Policy OSMF](https://operations.osmfoundation.org/policies/tiles/).
 - **Idrografia (fiumi e bacini)** — base *OpenRiverboatMap*, che evidenzia in modo marcato
   il reticolo fluviale e i bacini idrografici.
-- **OpenStreetMap** — base cartografica alternativa.
 - **Confini provinciali** — perimetri delle 9 province (TO, AL, AT, BI, CN, NO, VC, VB, AO)
   colorati con il colore di ciascuna provincia; attivo di default (sovrapponibile).
+
+> Lo sfondo CARTO *Voyager* usato in precedenza è stato rimosso (settembre 2026): CARTO
+> richiede ora una chiave API e, senza, sovrappone la scritta "API KEY REQUIRED".
 
 I confini provinciali sono caricati a runtime dal dataset pubblico
 [openpolis/geojson-italy](https://github.com/openpolis/geojson-italy)
 (`limits_IT_provinces.geojson`, fonte ISTAT). Se il file non è raggiungibile, la mappa
 funziona comunque senza il livello dei confini.
 
-> *Nota:* i livelli "Confini provinciali" e "Fiumi e bacini" vengono caricati da servizi
-> esterni (openpolis/ISTAT ed Esri) direttamente dal browser. Conviene verificarne la
-> resa sulla dashboard pubblicata.
+> *Nota:* i livelli "Confini provinciali" e "Idrografia" vengono caricati da servizi esterni
+> (openpolis/ISTAT e openstreetmap.fr) direttamente dal browser.
 
 ## Pulsanti e funzioni dell'header
 
@@ -167,7 +177,7 @@ Lo script Google va configurato una sola volta:
 
 Lo script geocodifica automaticamente l'indirizzo inserito (lat/lng), così la nuova
 impresa compare subito sulla mappa, e invia una **email di notifica** a
-`gianluca.poggi@ancepiemonte.it` (modificabile nella costante `NOTIFY_EMAIL` dello script).
+`info@ancepiemonte.it` e `operepubbliche@ancepiemonte.it` (modificabili nella costante `NOTIFY_EMAIL` dello script).
 
 > Dopo ogni modifica al codice Apps Script, per renderla attiva sull'URL `/exec`:
 > **Distribuisci → Gestisci distribuzioni → (matita) → Versione: Nuova versione → Distribuisci**.
@@ -183,8 +193,8 @@ ufficiale, basta sostituire l'SVG inline nell'header con un tag
 ## Tecnologie
 
 - [Leaflet.js](https://leafletjs.com/) 1.9.4
-- Basi cartografiche: OpenStreetMap, CartoDB Voyager (© CARTO)
-- Overlay idrografico: Esri World Hydro Reference; confini province: openpolis / ISTAT
+- Basi cartografiche: OpenStreetMap, OpenRiverboatMap
+- Confini province: openpolis / ISTAT
 - HTML / CSS / JavaScript vanilla (nessun framework, nessuna build)
 - Google Sheets come backend dati (CSV pubblico)
 

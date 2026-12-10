@@ -174,3 +174,9 @@ select:focus, input:focus, textarea:focus { border-color: #2f5b9c; box-shadow: 0
   .form-grid { grid-template-columns: 1fr; }
   .modal-box { padding: 22px 18px; }
 }
+
+/* Sfondo OpenStreetMap attenuato (tono chiaro, senza chiave API) */
+.leaflet-tile.base-soft,
+.base-soft .leaflet-tile{
+  filter: grayscale(.75) brightness(1.08) contrast(.85) saturate(.8);
+}

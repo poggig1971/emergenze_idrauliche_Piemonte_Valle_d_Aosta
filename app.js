@@ -372,7 +372,7 @@ function initMap(){
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · OpenRiverboatMap'
   });
   const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
+    maxZoom: 19, className: "base-soft",
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   });
 

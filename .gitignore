@@ -8,3 +8,6 @@ Thumbs.db
 dashboard_emergenze_idrauliche.html
 logo bianco.jpg
 _*.js
+
+# File temporanei di Office
+~$*
